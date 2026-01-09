@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Book Store</title>
+    <link rel="icon" href="images/OIP.webp">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HEADER WITH ACCOUNT + ICONS ===== -->
+<header class="main-header">
+    <div class="logo">📚 Online Book Store</div>
+
+    <div class="header-right">
+        <!-- MY ACCOUNT -->
+        <div class="account">
+            <span class="account-btn">👤 My Account ▾</span>
+
+            <div class="account-dropdown">
+                <button class="login-btn">Log in</button>
+                <p class="signup">New to Bookswagon? <span>Sign up</span></p>
+                <hr>
+                <a href="#">Your Account</a>
+                <a href="#">Personal Settings</a>
+                <a href="#">Your Orders</a>
+                <a href="#">Your Wishlist</a>
+                <a href="#">Your Gift Certificate</a>
+                <a href="#">Your Addresses</a>
+                <a href="#">Change Password</a>
+            </div>
+        </div>
+
+        <!-- CART ICON -->
+        <div class="icon-btn" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+
+        <!-- ORDER ICON -->
+        <div class="icon-btn" onclick="toggleOrders()">📜</div>
+    </div>
+</header>
+
+<!-- ===== MINI CART ===== -->
+<div class="mini-cart" id="mini-cart">
+    <h3>🛒 Cart</h3>
+    <ul id="cart-items"></ul>
+    <p id="total">Total: $0</p>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<!-- ===== MINI ORDERS ===== -->
+<div class="mini-orders" id="mini-orders">
+    <h3>📜 Order History</h3>
+    <ul id="order-history"></ul>
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar">
+    <div class="categories">
+        <button onclick="showCategory('all')">All</button>
+        <button onclick="showCategory('academics')">Academics</button>
+        <button onclick="showCategory('fiction')">Fiction</button>
+        <button onclick="showCategory('nonfiction')">Non Fiction</button>
+        <button onclick="showCategory('children')">Children</button>
+        <button onclick="showCategory('young')">Young Adults</button>
+        <button onclick="showCategory('comics')">Comics</button>
+        <button onclick="showCategory('languages')">Languages</button>
+    </div>
+    <input type="text" id="searchBar" placeholder="Search Books..." onkeyup="searchBooks()">
+</div>
+
+<!-- ===== BOOK LIST ===== -->
+<section class="books" id="book-list">
+
+<!-- ===== ACADEMICS ===== -->
+<div class="book" data-category="academics">
+    <img src="images/js.jpg">
+    <h3>JavaScript Basics</h3>
+    <p>Price: $15</p>
+    <button onclick="addToCart('JavaScript Basics',15)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="academics">
+    <img src="images/ds.jpg">
+    <h3>Data Structures</h3>
+    <p>Price: $22</p>
+    <button onclick="addToCart('Data Structures',22)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="academics">
+    <img src="images/os.jpg">
+    <h3>Operating Systems</h3>
+    <p>Price: $21</p>
+    <button onclick="addToCart('Operating Systems',21)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="academics">
+    <img src="images/dbms.jpg">
+    <h3>DBMS</h3>
+    <p>Price: $19</p>
+    <button onclick="addToCart('DBMS',19)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="academics">
+    <img src="images/cn.jpg">
+    <h3>Computer Networks</h3>
+    <p>Price: $23</p>
+    <button onclick="addToCart('Computer Networks',23)">Add to Cart</button>
+</div>
+
+<!-- ===== FICTION ===== -->
+<div class="book" data-category="fiction">
+    <img src="images/fiction1.jpg">
+    <h3>The Lost Island</h3>
+    <p>Price: $14</p>
+    <button onclick="addToCart('The Lost Island',14)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="fiction">
+    <img src="images/fiction2.jpg">
+    <h3>The Silent Night</h3>
+    <p>Price: $15</p>
+    <button onclick="addToCart('The Silent Night',15)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="fiction">
+    <img src="images/fiction3.jpg">
+    <h3>Dark Secrets</h3>
+    <p>Price: $13</p>
+    <button onclick="addToCart('Dark Secrets',13)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="fiction">
+    <img src="images/fiction4.jpg">
+    <h3>Dream Catcher</h3>
+    <p>Price: $16</p>
+    <button onclick="addToCart('Dream Catcher',16)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="fiction">
+    <img src="images/free-nature-images.jpg">
+    <h3>The Last Wish</h3>
+    <p>Price: $14</p>
+    <button onclick="addToCart('The Last Wish',14)">Add to Cart</button>
+</div>
+
+<!-- ===== OTHER CATEGORIES (UNCHANGED) ===== -->
+<!-- children, young, comics, languages -->
+<!-- your existing code continues exactly same -->
+ <!-- FICTION --> <div class="book" data-category="fiction"> <img src="images/fiction1.jpg" > <h3>The Lost Island</h3> <p>Price: $14</p> <button onclick="addToCart('The Lost Island',14)">Add to Cart</button> </div> <div class="book" data-category="fiction"> <img src="images/fiction2.jpg" > <h3>The Silent Night</h3> <p>Price: $15</p> <button onclick="addToCart('The Silent Night',15)">Add to Cart</button> </div> <div class="book" data-category="fiction"> <img src="images/fiction3.jpg" > <h3>Dark Secrets</h3> <p>Price: $13</p> <button onclick="addToCart('Dark Secrets',13)">Add to Cart</button> </div> <div class="book" data-category="fiction"> <img src="images/fiction4.jpg" > <h3>Dream Catcher</h3> <p>Price: $16</p> <button onclick="addToCart('Dream Catcher',16)">Add to Cart</button> </div> <div class="book" data-category="fiction"> <img src="images/fiction5.jpg"> <h3>The Last Wish</h3> <p>Price: $14</p> <button onclick="addToCart('The Last Wish',14)">Add to Cart</button> </div> <!-- NONFICTION --> <div class="book" data-category="nonfiction"> <img src="images/nonfiction1.jpg" > <h3>Atomic Habits</h3> <p>Price: $18</p> <button onclick="addToCart('Atomic Habits',18)">Add to Cart</button> </div> <div class="book" data-category="nonfiction"> <img src="images/nonfiction2.jpg" > <h3>Think Like a Monk</h3> <p>Price: $17</p> <button onclick="addToCart('Think Like a Monk',17)">Add to Cart</button> </div> <div class="book" data-category="nonfiction"> <img src="images/nonfiction3.jpg"> <h3>Wings of Fire</h3> <p>Price: $15</p> <button onclick="addToCart('Wings of Fire',15)">Add to Cart</button> </div> <div class="book" data-category="nonfiction"> <img src="images/nonfiction4.jpg" > <h3>Life Lessons</h3> <p>Price: $14</p> <button onclick="addToCart('Life Lessons',14)">Add to Cart</button> </div> <div class="book" data-category="nonfiction"> <img src="images/nonfiction5.jpg"> <h3>Power of Mind</h3> <p>Price: $16</p> <button onclick="addToCart('Power of Mind',16)">Add to Cart</button> </div> <!-- ADD MORE CATEGORIES BOOKS SIMILARLY --> <!-- ================= CHILDREN ================= --> <div class="book" data-category="children"> <img src="images/child1.jpg"> <h3>Fairy Tales</h3> <p>Price: $10</p> <button onclick="addToCart('Fairy Tales',10)">Add to Cart</button> </div> <div class="book" data-category="children"> <img src="images/child2.jpg"> <h3>Magic World</h3> <p>Price: $11</p> <button onclick="addToCart('Magic World',11)">Add to Cart</button> </div> <div class="book" data-category="children"> <img src="images/child3.jpg"> <h3>Animal Stories</h3> <p>Price: $9</p> <button onclick="addToCart('Animal Stories',9)">Add to Cart</button> </div> <div class="book" data-category="children"> <img src="images/child4.jpg"> <h3>Bedtime Tales</h3> <p>Price: $12</p> <button onclick="addToCart('Bedtime Tales',12)">Add to Cart</button> </div> <div class="book" data-category="children"> <img src="images/child5.jpg"> <h3>Colorful World</h3> <p>Price: $8</p> <button onclick="addToCart('Colorful World',8)">Add to Cart</button> </div> <!-- ================= YOUNG ADULTS ================= --> <div class="book" data-category="young"> <img src="images/ya1.jpg"> <h3>Hidden Truth</h3> <p>Price: $16</p> <button onclick="addToCart('Hidden Truth',16)">Add to Cart</button> </div> <div class="book" data-category="young"> <img src="images/ya2.jpg"> <h3>Rise of Hero</h3> <p>Price: $18</p> <button onclick="addToCart('Rise of Hero',18)">Add to Cart</button> </div> <div class="book" data-category="young"> <img src="images/ya3.jpg"> <h3>Broken Dreams</h3> <p>Price: $15</p> <button onclick="addToCart('Broken Dreams',15)">Add to Cart</button> </div> <div class="book" data-category="young"> <img src="images/ya4.jpg"> <h3>Future World</h3> <p>Price: $17</p> <button onclick="addToCart('Future World',17)">Add to Cart</button> </div> <div class="book" data-category="young"> <img src="images/ya5.jpg"> <h3>Shadow City</h3> <p>Price: $19</p> <button onclick="addToCart('Shadow City',19)">Add to Cart</button> </div> <!-- ================= COMICS ================= --> <div class="book" data-category="comics"> <img src="images/comic1.jpg"> <h3>Spider Hero</h3> <p>Price: $12</p> <button onclick="addToCart('Spider Hero',12)">Add to Cart</button> </div> <div class="book" data-category="comics"> <img src="images/comic2.jpg"> <h3>Dark Knight</h3> <p>Price: $14</p> <button onclick="addToCart('Dark Knight',14)">Add to Cart</button> </div> <div class="book" data-category="comics"> <img src="images/comic3.jpg"> <h3>Iron Warrior</h3> <p>Price: $13</p> <button onclick="addToCart('Iron Warrior',13)">Add to Cart</button> </div> <div class="book" data-category="comics"> <img src="images/comic4.jpg"> <h3>Super Squad</h3> <p>Price: $15</p> <button onclick="addToCart('Super Squad',15)">Add to Cart</button> </div> <div class="book" data-category="comics"> <img src="images/comic5.jpg"> <h3>Galaxy War</h3> <p>Price: $16</p> <button onclick="addToCart('Galaxy War',16)">Add to Cart</button> </div> <!-- ================= LANGUAGES ================= --> <div class="book" data-category="languages"> <img src="images/lang1.jpg"> <h3>Learn English</h3> <p>Price: $14</p> <button onclick="addToCart('Learn English',14)">Add to Cart</button> </div> <div class="book" data-category="languages"> <img src="images/lang2.jpg"> <h3>Spoken Tamil</h3> <p>Price: $12</p> <button onclick="addToCart('Spoken Tamil',12)">Add to Cart</button> </div> <div class="book" data-category="languages"> <img src="images/lang3.jpg"> <h3>Hindi Basics</h3> <p>Price: $13</p> <button onclick="addToCart('Hindi Basics',13)">Add to Cart</button> </div> <div class="book" data-category="languages"> <img src="images/lang4.jpg"> <h3>French Easy</h3> <p>Price: $15</p> <button onclick="addToCart('French Easy',15)">Add to Cart</button> </div> <div class="book" data-category="languages"> <img src="images/lang5.jpg"> <h3>Japanese Intro</h3> <p>Price: $18</p> <button onclick="addToCart('Japanese Intro',18)">Add to Cart</button> </div> </section> <script src="store.js"></script> </body> </html> </section> <script src="store.js"></script> </body> </html>
